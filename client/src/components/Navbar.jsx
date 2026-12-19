@@ -2,10 +2,10 @@ import React from 'react'
 import {dummyUser} from '../assets/asset.js'
 import {Link, useLocation} from 'react-router-dom'
 import {AstroidIcon, HistoryIcon, LayoutDashboardIcon} from 'lucide-react'
-import {UserButton} from '@clerk/react'
+import {UserButton, useUser} from '@clerk/react'
 
 const Navbar = () => {
-  const {isSignedIn, user} = {isSignedIn: true, user: dummyUser}
+  const {isSignedIn, user} = useUser()
   const location = useLocation()
   const userName = user?.firstName || user?.fullName || user?.primaryEmailAddress?.
   emailAddress?.split("@")[0] || "User"

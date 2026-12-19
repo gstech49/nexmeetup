@@ -1,7 +1,17 @@
-import { Outlet } from 'react-router-dom'
+import { Navigate, Outlet } from 'react-router-dom'
+import {useAuth} from '@clerk/react'
+import Loader from './Loader'
 
-const ProtectedRoute = ({ children }) => {
-  return children ?? <Outlet />
+
+const ProtectedRoute = () => {
+  const {isLoaded, isSignedIn} = useAuth()
+  if(!isLoaded){
+    return <Loader text="Authenticating..."/>
+  }
+  if(!isSignedIn) {
+    return <Navigate to='/login' replace/>
+  }
+  return <Outlet/>
 }
 
 export default ProtectedRoute
