@@ -11,6 +11,7 @@
   "author": "https://gstech.live",
   "license": "ISC",
   "type": "module",
+  "engines" : {"node": ">=20.9.0"},
   "dependencies": {
     "@clerk/express": "^2.1.112",
     "@neondatabase/serverless": "^1.2.2",
