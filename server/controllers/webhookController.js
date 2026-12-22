@@ -10,7 +10,7 @@ export const handleClerkWebhook = async (req, res) => {
             case "user.created": {
                 const userId = data.id
                 const primaryEmail = data.email_addresses?.find(e => e.id === data.primary_email_address_id)?.email_address || ""
-                const name = `${data.first_name || "User"} ${data.last_name || ""}.trim()`
+                const name = `${data.first_name || "User"} ${data.last_name || ""}`.trim()
                 const image = data.image_url || ""
                 const plan = "free"
                 await sql `INSERT INTO users (id, name, email, image, plan)
@@ -18,6 +18,7 @@ export const handleClerkWebhook = async (req, res) => {
                             ON CONFLICT (id) DO UPDATE SET
                             id = EXCLUDED.id,
                             name = EXCLUDED.name,
+                            email = EXCLUDED.email,
                             image = EXCLUDED.image,
                             plan = EXCLUDED.plan,
                             updated_at = NOW()`;
@@ -25,14 +26,15 @@ export const handleClerkWebhook = async (req, res) => {
             }
             case "user.updated": {
                 const userId = data.id
-                const primaryEmail = data.email_addresses?.[0]?.email_address || ""
+                const primaryEmail = data.email_addresses?.find(e => e.id === data.primary_email_address_id)?.email_address || ""
                 const name = `${data.first_name || "User"} ${data.last_name}`
                 const image = data.image_url || ""            
                 await sql `INSERT INTO users (id, name, email, image)
                             VALUES (${userId}, ${name}, ${primaryEmail}, ${image})
                             ON CONFLICT (id) DO UPDATE SET
-                            id = EXCLUDED.id,
+                            id = EXCLUDED.id,                            
                             name = EXCLUDED.name,
+                            email = EXCLUDED.email,
                             image = EXCLUDED.image,
                             updated_at = NOW()`;
                             break

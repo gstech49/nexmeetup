@@ -1,6 +1,6 @@
 import express from 'express'
 import {protect} from '../middleware/auth.js'
-import { createMeeting, getMeeting, getMeetingStats, getSessionDetails, getUserSessions } from '../controllers/meetingController'
+import { createMeeting, getMeeting, getMeetingStats, getSessionDetails, getUserSessions } from '../controllers/meetingController.js'
 
 const meetingRouter = express.Router()
 
