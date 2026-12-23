@@ -1,5 +1,3 @@
-import React from 'react'
-import {dummyUser} from '../assets/asset.js'
 import {Link, useLocation} from 'react-router-dom'
 import {AstroidIcon, HistoryIcon, LayoutDashboardIcon} from 'lucide-react'
 import {UserButton, useUser} from '@clerk/react'
@@ -15,7 +13,7 @@ const Navbar = () => {
       {/* Brand Logo & Navigation Links */}
       <div className='flex items-center gap-6'>
         <Link to='/dashboard' className='flex items-center gap-1.5'>
-          <img src="/nexmeetup_logo.svg" alt="NexMeetup Logo" className='size-6.5' />
+          <img src="/LogoNexMeetup.svg" alt="NexMeetup Logo" className='size-16.5' />
           <span className='text-2xl font-medium tracking-tight text-slate-900 flex items-center'>
             NexMeetup <span className='text-primary'>.</span>
           </span>

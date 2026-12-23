@@ -1,20 +1,67 @@
-import React, { useCallback, useState } from 'react'
+import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import {useNavigate, useParams} from 'react-router-dom'
 import {dummyUser, dummyMeetingDetails} from '../assets/asset'
 import VideoGrid from '../components/meeting/VideoGrid'
-import useWebRTC from '../hooks/useWebRTC'
+import {useWebRTC} from '../hooks/useWebRTC'
 import ChatPanel from '../components/meeting/ChatPanel'
 import { useChat } from '../hooks/useChat'
 import ParticipantList from '../components/meeting/ParticipantList'
 import ControlBar from '../components/meeting/ControlBar'
 import toast from 'react-hot-toast'
-
+import {useAuth, useUser} from '@clerk/react'
+import Loader from '../components/Loader'
+import api from '../config/api.js'
 
 const MeetingRoom = () => {
   const {meetingId} = useParams()
   const navigate = useNavigate()
-  const userdata = dummyUser
+  const {user} = useUser()
+  const {getToken} = useAuth()
+  
+
+  const userdata = useMemo(()=>{
+    if(!user) return null
+    return {
+      id: user.id,
+      name: user.fullName || user.firstName || user.primaryEmailAddress?.emailAddress?.split("@")[0] || "User",
+      email: user.primaryEmailAddress?.emailAddress || "",
+      image: user.imageUrl || "",
+    }
+  }, [user?.id, user?.fullName, user?.firstName, 
+      user?.primaryEmailAddress?.emailAddress, user?.imageUrl])
+
+  const [meeting, setMeeting] = useState(null)
+  const [loadingMeeting, setLoadingMeeting] = useState(true)
   const [isParticipantsOpen, setIsParticipantsOpen] = useState(false)
+  //Fetch meeting details to verfiy validity BEFORE enabling WebRTC camera access
+  useEffect(()=>{
+    const fetchMeeting = async()=> {
+      try{
+        const token = await getToken()
+        const res = await api.get(`api/meetings/${meetingId}`, {
+          headers: {
+            Authorization: `Bearer ${token}`
+          }
+        })
+        if(res.data.meeting.status === "ended"){
+          toast.error("This meeting has ended")
+          navigate("/dashboard")
+          return
+        }
+        setMeeting(res.data.meeting)
+      }catch(error){
+        const errorMsg = error.response?.data?.error || "Meeting not found or has ended"
+        toast.error(errorMsg)
+        navigate("/dashboard")
+      }finally{
+        setLoadingMeeting(false)
+      }
+    }
+    fetchMeeting()
+  },[meetingId, navigate])
+
+
+
   const handleMeetingEnded = useCallback(() => {
     navigate('/dashboard')
   },[navigate])
@@ -26,8 +73,13 @@ const MeetingRoom = () => {
 
     //Initialize Chat
     const {messages, sendMessage, unreadCount, isChatOpen, toggleChat} = useChat(meetingId, userdata)
-  const isHost = true
-  const handleLeave = () => {
+  
+    const hostId = meeting?.host?.id || meeting?.host
+    const isHost = Boolean(userdata?.id && hostId && hostId.toString() === userdata.id.toString())
+    if(loadingMeeting){
+      return <Loader text="Joining meeting room"/>
+    }  
+    const handleLeave = () => {
     toast("You left the meeting")
     navigate("/dashboard")
   } 
@@ -44,7 +96,7 @@ const MeetingRoom = () => {
       <header className="w-full bg-white/90 backdrop-blur-md px-6 py-3 border-b border-slate-200 flex items-center justify-between z-30 shadow-xs">
         <div className="flex items-center gap-3">
             <h2 className="text-base font-semibold text-slate-900 tracking-tight">
-              {dummyMeetingDetails.title} ({meetingId || dummyMeetingDetails.meetingId})
+              {meeting?.title} ({meetingId || dummyMeetingDetails.meetingId})
             </h2>
             <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse"/>
         </div>
@@ -75,7 +127,7 @@ const MeetingRoom = () => {
                localAudio={audioEnabled}
                localVideo={videoEnabled}
                remoteUsers={remoteUsers}
-               meetingHostId={dummyUser.id}
+               meetingHostId={hostId}
             />
 
        

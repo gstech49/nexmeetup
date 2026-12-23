@@ -17,8 +17,8 @@ export const handleClerkWebhook = async (req, res) => {
                             VALUES (${userId}, ${name}, ${primaryEmail}, ${image}, ${plan})
                             ON CONFLICT (id) DO UPDATE SET
                             id = EXCLUDED.id,
+                            email = COALESCE(NULLIF(EXCLUDED.email, ''), users.email),
                             name = EXCLUDED.name,
-                            email = EXCLUDED.email,
                             image = EXCLUDED.image,
                             plan = EXCLUDED.plan,
                             updated_at = NOW()`;
@@ -32,9 +32,9 @@ export const handleClerkWebhook = async (req, res) => {
                 await sql `INSERT INTO users (id, name, email, image)
                             VALUES (${userId}, ${name}, ${primaryEmail}, ${image})
                             ON CONFLICT (id) DO UPDATE SET
-                            id = EXCLUDED.id,                            
+                            id = EXCLUDED.id,          
+                            email = COALESCE(NULLIF(EXCLUDED.email, ''), users.email),                  
                             name = EXCLUDED.name,
-                            email = EXCLUDED.email,
                             image = EXCLUDED.image,
                             updated_at = NOW()`;
                             break

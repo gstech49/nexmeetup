@@ -2,10 +2,10 @@
 @import "tailwindcss";
 
 @theme {
-    --color-primary: #004cff;
-    --color-primary-hover: #0033ad;
-    --color-primary-light: #d9e4ff;
-    --color-primary-border: #7a9cff;
+    --color-primary: #9A58B4;
+    --color-primary-hover: #7B4690;
+    --color-primary-light: #F0E6F4;
+    --color-primary-border: #C9A3D6;
 }
 @layer base {
     * {

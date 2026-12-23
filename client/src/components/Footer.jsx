@@ -3,7 +3,9 @@ import React from 'react'
 const Footer = () => {
   return (
    <footer className='w-full max-w-305 mx-auto bg-white/10 backdrop-blur xl:rounded-t-xl px-6 py-4 text-center'>
-       <p className='text-xs font-medium text-black'>© 2026 NexMeetup. All rights reserved.</p>
+       <p className='text-xs font-medium text-black'>© 2026 NexMeetup. All rights reserved.&nbsp;&nbsp;&nbsp;&nbsp;
+         Prepared by <a href='https://gstech.live'>GSTech</a>
+       </p>
   </footer>
   )
 }
