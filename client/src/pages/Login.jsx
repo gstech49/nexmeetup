@@ -1,4 +1,3 @@
-import React from 'react'
 import {SignIn, SignUp, useUser} from '@clerk/react'
 import {Navigate} from 'react-router-dom'
 

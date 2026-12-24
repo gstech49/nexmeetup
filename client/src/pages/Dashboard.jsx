@@ -7,7 +7,7 @@ import api from '../config/api.js'
 
 const Dashboard = () => {
   const {user} = useUser()
-  const userName = user.firstName
+  const userName = user.firstName || "User"
   const userEmail = user.primaryEmailAddress.emailAddress
   const {isLoaded, isSignedIn, getToken} = useAuth()
   const navigate = useNavigate()
@@ -137,7 +137,7 @@ const Dashboard = () => {
                 <div className='flex items-center justify-between py-6 px-4'>
                   <p>Logged in as: <span className="text-slate-900">{userEmail}</span></p>
                 <span className={`px-4 py-1 rounded-full font-semibold text-xs uppercase ${
-                  stats?.plan === "premium" ? "bg-blue-700 text-white" : "bg-white/70 text-slate-800"}`}>
+                  stats?.plan === "premium" ? "bg-primary text-white" : "bg-white/70 text-slate-800"}`}>
                   {stats?.plan || "Free"}
                 </span>
                 </div>

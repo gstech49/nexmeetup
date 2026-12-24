@@ -155,20 +155,20 @@ export function setupSocketIO(io){
                 }
        })
          // Host explicitly ends meeting for all via End Meeting button
-            socket.on('end-meeting', async ({ roomId})=>{
+            socket.on("end-meeting", async () => {
+                if (!currentUser?.isHost || !currentRoomId) return
+                const roomId = currentRoomId
                 try {
                     await sql`
                         UPDATE meetings
                         SET status = 'ended', ended_at = NOW()
-                        WHERE meeting_id = ${roomId}`;
-
-                        io.on(roomId).emit("meeting-ended", { message: "The meeting has been ended by the host." });
-                        rooms.delete(roomId);
-                        
+                        WHERE meeting_id = ${roomId}`
+                    io.to(roomId).emit("meeting-ended", { message: "The meeting has been ended by the host." })
+                    rooms.delete(roomId)
                 } catch (err) {
-                    console.error("Error ending meeting:", err);
+                    console.error("Error ending meeting:", err)
                 }
-        })
+            })
 
               // Handle Disconnect (Reloading window, network drop, or closing tab)
             socket.on('disconnect', ()=>{
