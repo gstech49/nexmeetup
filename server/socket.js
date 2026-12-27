@@ -12,12 +12,12 @@ export function setupSocketIO(io){
                 //Verify meeting status from DB
                 const meetings = await sql `SELECT * FROM meetings WHERE meeting_id = ${roomId}`
                 if(meetings.length === 0){
-                    socket.emit("meeting ended", {message: "Meeting not found."})
+                    socket.emit("meeting-ended", {message: "Meeting not found."})
                     return
                 }
                 const meeting = meetings[0]
                 if(meeting.status === "ended"){
-                     socket.emit("meeting ended", {message: "This meeting is already ended."})
+                     socket.emit("meeting-ended", {message: "This meeting is already ended."})
                     return
                 }
             currentRoomId = roomId

@@ -22,14 +22,14 @@ const SessionParticipantsTab = ({participants = [], host}) => {
                   () === hostId.toString());
 
                 return (
-                    <div key={idx} className='flex items-center justify-between p-3 rounded-2xl
+                    <div key={idx} className='flex flex-wrap items-center justify-between gap-2 p-3 rounded-2xl
                             bg-slate-50 border border-slate-100'>
-                        <div className='flex items-center gap-3'>
-                            <div className='w-9 h-9 rounded-full bg-cyan-50 border
+                        <div className='flex items-center gap-3 min-w-0'>
+                            <div className='shrink-0 w-9 h-9 rounded-full bg-cyan-50 border
                                 border-cyan-200 text-primary font-bold flex items-center
                                 justify-center text-sm'>{p.name ? p.name.charAt(0).toUpperCase() : "?"}
                             </div>
-                            <div>
+                            <div className='min-w-0 break-all'>
                                 <span className='text-sm font-semibold text-slate-800 flex items-center gap-1.5'>
                                     {p.name}
                                     {isHost && <CrownIcon className='w-3.5 h-3.5 text-amber-500' title="Host"/>}

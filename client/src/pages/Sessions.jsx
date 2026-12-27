@@ -6,6 +6,7 @@ import EmptySessions from '../components/sessions/EmptySessions'
 import SessionCard from '../components/sessions/SessionCard'
 import SessionDetailModal from '../components/sessions/SessionDetailModal'
 import {useAuth} from '@clerk/react'
+import toast from 'react-hot-toast'
 import api from '../config/api.js'
 import Loader from '../components/Loader.jsx'
 
@@ -48,7 +49,7 @@ const Sessions = () => {
     return <Loader text="Loading meeting history..."/>
   }
   return (
-    <main className='flex-1 max-w-7xl w-full mx-auto p-6 md:p-12'>
+    <main className='flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 md:p-12'>
       {/*Page Title & Navigation Header*/}
       <Link to="/dashboard" className="flex items-center text-sm gap-1 mb-4 text-slate-500 hover:text-slate-900 transition-colors">
         <ArrowLeftIcon size={14}/> Go to Dashboard
@@ -75,7 +76,6 @@ const Sessions = () => {
         )
       }
       {/*Session Detail Model*/}
-      <p>Session Detail Model</p>
       <SessionDetailModal session={selectedSession} onClose={()=> setSelectedSession(null)}/>
        
     </main>

@@ -91,18 +91,26 @@ const MeetingRoom = () => {
 
 
   return (
-    <div className='h-screen w-screen bg-slate-100 text-slate-900 flex flex-col overflow-hidden relative font-sans'>
+    <div className='h-dvh w-full bg-slate-100 text-slate-900 flex flex-col overflow-hidden relative font-sans'>
       {/*Top Bar*/}
-      <header className="w-full bg-white/90 backdrop-blur-md px-6 py-3 border-b border-slate-200 flex items-center justify-between z-30 shadow-xs">
-        <div className="flex items-center gap-3">
-            <h2 className="text-base font-semibold text-slate-900 tracking-tight">
+      <header className="w-full bg-white/90 backdrop-blur-md px-4 sm:px-6 py-3 border-b border-slate-200 flex items-center justify-between z-30 shadow-xs">
+        <div className="flex items-center gap-3 min-w-0">
+            <h2 className="text-base font-semibold text-slate-900 tracking-tight truncate">
               {meeting?.title} ({meetingId || dummyMeetingDetails.meetingId})
             </h2>
-            <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse"/>
+            <span className="size-1.5 shrink-0 rounded-full bg-emerald-500 animate-pulse"/>
         </div>
+        <button
+          onClick={() => {
+            navigator.clipboard.writeText(window.location.href)
+            toast.success("Meeting link copied!")
+          }}
+          className="lg:hidden shrink-0 ml-3 px-3 py-1.5 rounded-xl bg-slate-100 border border-slate-300 text-xs font-medium cursor-pointer">
+          Copy Link
+        </button>
       </header>
         {/* Main Content Area (Video Grid + Side Panels) */}
-        <div className="flex-1 flex overflow-hidden relative">
+        <div className="flex-1 min-h-0 flex overflow-hidden relative">
             {/* Video Grid Center */}
            <VideoGrid
              localStream={localStream}
@@ -140,8 +148,14 @@ const MeetingRoom = () => {
                 videoEnabled={videoEnabled}
                 onToggleAudio={toggleAudio}
                 onToggleVideo={toggleVideo}
-                onToggleChat={toggleChat}
-                onToggleParticipants={()=> setIsParticipantsOpen((prev)=> !prev)}
+                onToggleChat={() => {
+                  setIsParticipantsOpen(false)
+                  toggleChat()
+                }}
+                onToggleParticipants={() => {
+                  if (isChatOpen) toggleChat()
+                  setIsParticipantsOpen((prev) => !prev)
+                }}
                 isChatOpen={isChatOpen}
                 isParticipantsOpen={isParticipantsOpen}
                 unreadCount={unreadCount}

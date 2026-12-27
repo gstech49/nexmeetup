@@ -100,6 +100,21 @@ export const useWebRTC = (roomId, user, onMeetingEnded, enabled = true) => {
             });
         };
 
+        // List the participant right away, even before any audio/video arrives
+        setRemoteUsers((prev) =>
+            prev.some((u) => u.socketId === targetSocketId) ? prev : [
+                ...prev,
+                {
+                    socketId: targetSocketId,
+                    userId: targetUser?.userId,
+                    userName: targetUser?.userName || "Participant",
+                    stream: null,
+                    audioEnabled: targetUser?.audioEnabled ?? true,
+                    videoEnabled: targetUser?.videoEnabled ?? true,
+                },
+            ]
+        );
+
         peersRef.current.set(targetSocketId, peer);
         return peer;
     }, []);
@@ -123,14 +138,21 @@ export const useWebRTC = (roomId, user, onMeetingEnded, enabled = true) => {
             socket.emit("join-room", {
                 roomId,
                 user,
-                audioEnabled: true,
-                videoEnabled: true,
+                audioEnabled: Boolean(stream?.getAudioTracks().length),
+                videoEnabled: Boolean(stream?.getVideoTracks().length),
             });
 
             // 1. Receive all existing users in room
             socket.on("all-users", (existingUsers) => {
                 existingUsers.forEach((existingUser) => {
                     const peer = createPeerConnection(existingUser.socketId, existingUser);
+
+                    // Without a mic/camera, still ask to receive the other person's media
+                    ["audio", "video"].forEach((kind) => {
+                        if (!peer.getSenders().some((sender) => sender.track?.kind === kind)) {
+                            peer.addTransceiver(kind, { direction: "recvonly" });
+                        }
+                    });
 
                     // Create offer to existing user
                     peer.createOffer()

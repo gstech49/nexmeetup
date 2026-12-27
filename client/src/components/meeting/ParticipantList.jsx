@@ -13,7 +13,7 @@ const ParticipantList = ({isOpen, onClose, localUser, localAudio,
        isLocal: true
     }, ...remoteUsers]
   return (
-  <aside className='w-full sm:w-80 h-full bg-white border-l border-slate-200 flex flex-col z-30 shadow-2xl animate-in slide-in-from-right duration-200'>
+  <aside className='absolute inset-0 sm:static w-full sm:w-80 sm:shrink-0 h-full bg-white border-l border-slate-200 flex flex-col z-30 shadow-2xl animate-in slide-in-from-right duration-200'>
     {/* Header */}
     <div className="p-4 border-b border-slate-200 flex items-center justify-between">
         <h3 className="font-medium text-slate-900 text-base flex items-center gap-2">Participants ({allParticipants.length})</h3>

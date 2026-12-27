@@ -13,8 +13,8 @@ const VideoGrid = ({localStream, localUser, remoteUsers, audioEnabled, videoEnab
 
     }
   return (
-    <div className="flex-1 w-full flex items-center justify-center p-4 overflow-y-auto">
-        <div className={`w-full grid gap-4 ${getGridClass()} aspect-video max-h-[calc(100vh-140px)] transition-all duration-300`}>
+    <div className="flex-1 min-w-0 min-h-0 flex justify-center p-2 sm:p-4 overflow-y-auto">
+        <div className={`w-full my-auto grid gap-2 sm:gap-4 ${getGridClass()} h-full auto-rows-[minmax(10rem,1fr)] md:h-auto md:aspect-video md:max-h-full transition-all duration-300`}>
             {/* Local User Tile */}
             <VideoTile stream={localStream}
             name={localUser?.name || "You"}
