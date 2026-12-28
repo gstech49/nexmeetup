@@ -2,11 +2,19 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import { socket } from "../config/socket.js";
 import toast from "react-hot-toast";
 
+// TURN is used only when its values are set in .env.production
+const TURN_URL = import.meta.env.VITE_TURN_URL;
+
 const ICE_SERVERS = {
     iceServers: [
         { urls: "stun:stun.l.google.com:19302" },
-        { urls: "stun:stun1.l.google.com:19302" },
-        { urls: "stun:stun2.l.google.com:19302" },
+        ...(TURN_URL
+            ? [{
+                urls: TURN_URL,
+                username: import.meta.env.VITE_TURN_USERNAME,
+                credential: import.meta.env.VITE_TURN_PASSWORD,
+            }]
+            : []),
     ],
 };
 
@@ -53,6 +61,8 @@ export const useWebRTC = (roomId, user, onMeetingEnded, enabled = true) => {
         }
 
         const peer = new RTCPeerConnection(ICE_SERVERS);
+
+        peer.onconnectionstatechange = () => console.log("Peer state:", peer.connectionState);
 
         // Add local tracks to peer connection
         if (localStreamRef.current) {

@@ -66,6 +66,10 @@ export function setupSocketIO(io){
                         VALUES (${meeting.id}, ${userId}, ${currentUser.userName}, NOW())
                     `;
                 }
+
+                  // ADD THIS LINE
+                    console.log("JOIN", roomId, socket.id, "others in room:", existingUsers.length);
+
                     // Send list of existing users to the newcomer
                     socket.emit("all-users", existingUsers);
 
